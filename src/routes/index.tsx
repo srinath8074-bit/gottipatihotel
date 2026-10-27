@@ -256,8 +256,8 @@ function Gallery() {
         <p className="mt-4 text-xs text-muted-foreground">Images are illustrative of our cuisine.</p>
       </div>
       {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={GALLERY[open].alt} className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/95 p-4" onClick={() => setOpen(null)}>
-          <img src={GALLERY[open].src} alt={GALLERY[open].alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
+        <div role="dialog" aria-modal="true" aria-label={GALLERY[open]!.alt} className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/95 p-4" onClick={() => setOpen(null)}>
+          <img src={GALLERY[open]!.src} alt={GALLERY[open]!.alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
           <button autoFocus aria-label="Close" className="absolute right-5 top-5 p-2 text-ivory" onClick={() => setOpen(null)}><X className="h-7 w-7" /></button>
           <button aria-label="Previous" className="absolute left-3 p-2 text-ivory" onClick={(e) => { e.stopPropagation(); go(-1); }}><ChevronLeft className="h-8 w-8" /></button>
           <button aria-label="Next" className="absolute right-3 p-2 text-ivory" onClick={(e) => { e.stopPropagation(); go(1); }}><ChevronRight className="h-8 w-8" /></button>
