@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { label: "Menu", to: "/menu" as const, hash: undefined },
+  { label: "Menu", to: "/menu" as const, hash: "" },
   { label: "Our Story", to: "/" as const, hash: "story" },
   { label: "Signature Dishes", to: "/" as const, hash: "signatures" },
   { label: "Gallery", to: "/" as const, hash: "gallery" },
@@ -42,7 +42,7 @@ export function SiteHeader() {
             <Link
               key={n.label}
               to={n.to}
-              hash={n.hash}
+              {...(n.hash ? { hash: n.hash } : {})}
               activeOptions={{ includeHash: true, exact: true }}
               className="relative text-sm tracking-wide text-ivory/80 transition hover:text-ivory after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-brass after:transition-transform hover:after:scale-x-100 data-[status=active]:text-ivory data-[status=active]:after:scale-x-100"
             >
@@ -64,7 +64,7 @@ export function SiteHeader() {
         <div className="fixed inset-0 top-0 -z-10 flex flex-col justify-center bg-charcoal px-8 lg:hidden">
           <nav className="flex flex-col gap-6" aria-label="Mobile">
             {NAV.map((n, i) => (
-              <Link key={n.label} to={n.to} hash={n.hash} onClick={() => setOpen(false)} className="rise font-display text-4xl" style={{ animationDelay: `${i * 60}ms` }}>
+              <Link key={n.label} to={n.to} {...(n.hash ? { hash: n.hash } : {})} onClick={() => setOpen(false)} className="rise font-display text-4xl" style={{ animationDelay: `${i * 60}ms` }}>
                 {n.label}
               </Link>
             ))}
@@ -111,7 +111,7 @@ export function SiteFooter() {
           <p className="eyebrow mb-4 text-brass">Explore</p>
           <ul className="space-y-2 text-ivory/75">
             {NAV.map((n) => (
-              <li key={n.label}><Link to={n.to} hash={n.hash} className="hover:text-ivory">{n.label}</Link></li>
+              <li key={n.label}><Link to={n.to} {...(n.hash ? { hash: n.hash } : {})} className="hover:text-ivory">{n.label}</Link></li>
             ))}
           </ul>
         </div>
